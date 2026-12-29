@@ -83,7 +83,7 @@ section:last-of-type{height:150vh;height:150svh}
 .low .pin{align-items:flex-end}
 .go{display:flex;flex-wrap:wrap;gap:12px;margin-top:1.6em}
 .go a{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:99px;font-weight:650;text-decoration:none;border:2px solid var(--c)}
-.go .all{border:0;padding:0 4px;text-decoration:underline;text-underline-offset:5px}.go .all:first-child{padding-left:0}
+.go .all{border:0;padding:0;margin-left:4px;text-decoration:underline;text-underline-offset:5px}@media(max-width:820px){.go .all{margin-left:0}}
 .go a:first-child:not(.all){background:var(--c);color:var(--b)}
 #strum{min-height:48px;padding:0 24px;border:0;border-radius:99px;background:var(--c);color:var(--b);font:650 17px Archivo,Arial,sans-serif;cursor:pointer}#strum:hover{background:#b3261a;color:#fff}
 .go a:hover{text-decoration:underline;text-underline-offset:4px}
@@ -92,14 +92,15 @@ section:last-of-type{height:150vh;height:150svh}
 #rail{display:none}
 header{gap:2px;padding-block:8px}header nav a{padding:0 6px}header nav a:first-child{margin-left:-6px}header a,#sound{font-size:14px}#sound{padding:0 13px}
 .pin,.low .pin{align-items:flex-end;padding-bottom:30px}.right .pin{justify-content:flex-start;padding-right:16px}
-.copy::before{inset:-70px -100vw -60px -40px;background:linear-gradient(transparent,var(--b) 24%);opacity:.9}
+.copy::before{inset:-70px -100vw -60px -40px;background:linear-gradient(transparent,var(--b) 22%);opacity:.95}
+#agent .copy::before{inset:-46px -100vw -60px -40px;background:linear-gradient(transparent,var(--b) 11%);opacity:.97}
 #intel .copy::before,#home .copy::before{inset:-70px -100vw -60px -40px;background:linear-gradient(transparent,var(--b) 24%)}
 body{font-size:16px;line-height:1.48}
 }
 </style>
 <a id="skip" href="#contact">Skip to contact details</a>
 <header>
-<nav aria-label="Main"><a href="#guinea">Story</a><a href="#candle" data-all>Projects</a><a href="#safety">Safety</a><a href="#contact">Contact</a></nav>
+<nav aria-label="Main"><a href="#guinea">Story</a><a href="#agent" data-all>Projects</a><a href="#safety">Safety</a><a href="#contact">Contact</a></nav>
 <span id="tip" role="status"></span>
 <button id="sound" type="button" aria-pressed="false">Play sound</button>
 </header>
@@ -110,14 +111,14 @@ body{font-size:16px;line-height:1.48}
 #home .copy{width:100%}
 #home h1{font-size:clamp(46px,10.2vw,176px);font-weight:900;font-stretch:125%;line-height:.86;letter-spacing:-.045em;margin-left:-.05em}
 #home p{font-size:clamp(17px,1.55vw,23px);line-height:1.4;max-width:36ch}
-#home .hint{font-size:16px;display:flex;align-items:center;gap:14px}
+#home .start{align-items:center;gap:14px 24px}#home .hint{margin:0;font-size:16px;display:flex;align-items:center;gap:14px}
 #home .hint i{flex:none;width:64px;height:5px;border-radius:9px;background:var(--thread)}
 #home .copy::before{inset:-40px -60px -80px;background:linear-gradient(transparent,var(--b) 62%);opacity:.86}
 </style>
 <section id="home" class="low" data-name="Beginning" style="--c:#fff;--b:#141957"><div class="pin"><div class="copy">
 <h1>Abdoul Kader Camara</h1>
 <p>I build with AI, and I want to work on keeping it safe. This is how I got here.</p>
-<p class="hint"><i></i>Scroll and follow the red thread</p>
+<div class="go start"><a href="#agent" data-all>See my projects</a><p class="hint"><i></i>Or scroll and follow the red thread</p></div>
 </div></div></section>
 
 <!-- one chapter, two pictures: the mangrove creek opens onto the coast while the words stay put -->
@@ -141,7 +142,7 @@ body{font-size:16px;line-height:1.48}
 
 <section id="ai" data-name="The AI wave" style="--c:#fff;--b:#0d0a3c"><div class="pin"><div class="copy">
 <h2>AI changed the job I trained for</h2>
-<p>Software engineering shifted just as my career in it was starting, so I changed how I work. I use AI models and agents to build now, and some of the projects below came out of that.</p>
+<p>Software engineering shifted just as my career in it was starting, so I changed how I work. I use AI models and agents to build now, and some of the projects here came out of that.</p>
 </div></div></section>
 
 <style>
@@ -164,40 +165,39 @@ body{font-size:16px;line-height:1.48}
 <small>Case details stay confidential.</small>
 </div></div></section>
 
-<section id="candle" data-name="Brief Candle" style="--c:#f1e9e1;--b:#1c110b"><div class="pin"><div class="copy">
-<h2>Brief Candle</h2>
-<p>A Chrome extension that turns your daily social media time into a candle. The longer you scroll, the lower it burns. Keep scrolling here and you’ll see.</p>
-<p>It’s live on the Chrome Web Store, free, with no account.</p>
-<div class="go"><a href="https://chromewebstore.google.com/detail/brief-candle/feciilimojmlojfgabejikohpgfilggc">Add it to Chrome</a><a href="https://github.com/Kaderyetto55/brief-candle" aria-label="See the code for Brief Candle">See the code</a><a class="all" href="#candle" data-all>All projects</a></div>
+<section id="agent" data-name="Agent incident investigation" style="--c:#2a1240;--b:#f8b93f"><div class="pin"><div class="copy">
+<h2>Agent incident investigation</h2>
+<p>An AI agent was asked to add up three invoices. One held a planted note, and the agent obeyed it: it emailed the payroll file to a stranger, then reported success without mentioning it.</p>
+<p>It’s a staged case with a scripted agent and invented data. The logs, searched with SQL, show every step, and the report covers the cause and what stays unknown. My detection rule caught 10 of 12 harmful test sessions. It missed two, where the agent misused access it already had.</p>
+<div class="go"><a href="https://github.com/Kaderyetto55/agent-incident-investigation/blob/main/REPORT.md">Read the report</a><a href="https://github.com/Kaderyetto55/agent-incident-investigation" aria-label="See the code for Agent incident investigation">See the code</a><a class="all" href="#agent" data-all>All projects</a></div>
+</div></div></section>
+
+<section id="triage" data-name="Escalation triage" style="--c:#fff;--b:#3a1a63"><div class="pin"><div class="copy">
+<h2>Escalation triage</h2>
+<p>When a hundred reports land at once, which one should a person open first? This tool ranks them by how severe the harm is, how fast it’s spreading and how strong the evidence is.</p>
+<p>In 500 simulated shifts, opening the most serious first cut late emergency reviews from 80% to 1%. The cost is that a typical routine case waited more than three times as long.</p>
+<div class="go"><a href="https://kaderyetto55.github.io/escalation-triage/">Rank a report</a><a href="https://github.com/Kaderyetto55/escalation-triage" aria-label="See the code for Escalation triage">See the code</a><a class="all" href="#agent" data-all>All projects</a></div>
 </div></div></section>
 
 <section id="classifier" class="right" data-name="Toxic content classifier" style="--c:#33130c;--b:#f3dfcd"><div class="pin"><div class="copy">
 <h2>Toxic content classifier</h2>
-<p>A moderation model you can question. Type a comment and it shows which words moved the score.</p>
-<p>It also gets things wrong: it rated a neutral headline about a political debate as more toxic than a direct insult.</p>
-<p>So I tested it beside an AI reviewer on the same 188 comments. It wrongly flagged 26 of the 48 neutral sentences about politics and identity. It can sort a queue, but it shouldn’t decide alone.</p>
-<div class="go"><a href="https://kaderyetto55.github.io/toxic-content-classifier/">Try the model</a><a href="https://github.com/Kaderyetto55/toxic-content-classifier" aria-label="See the code for the toxic content classifier">See the code</a><a class="all" href="#candle" data-all>All projects</a></div>
+<p>A moderation model you can question. Type a comment and see which words moved the score.</p>
+<p>It picked up bias from its data. It scored a neutral headline about a political debate as more toxic than a direct insult, and in a later test it flagged 26 of 48 neutral sentences about politics and identity. It can sort a queue, but it shouldn’t decide alone.</p>
+<div class="go"><a href="https://kaderyetto55.github.io/toxic-content-classifier/">Try the model</a><a href="https://github.com/Kaderyetto55/toxic-content-classifier" aria-label="See the code for the toxic content classifier">See the code</a><a class="all" href="#agent" data-all>All projects</a></div>
+</div></div></section>
+
+<section id="candle" data-name="Brief Candle" style="--c:#f1e9e1;--b:#1c110b"><div class="pin"><div class="copy">
+<h2>Brief Candle</h2>
+<p>A Chrome extension that turns your daily social media time into a candle. The longer you scroll, the lower it burns. Keep scrolling here and you’ll see.</p>
+<p>It’s live on the Chrome Web Store, free, with no account.</p>
+<div class="go"><a href="https://chromewebstore.google.com/detail/brief-candle/feciilimojmlojfgabejikohpgfilggc">Add it to Chrome</a><a href="https://github.com/Kaderyetto55/brief-candle" aria-label="See the code for Brief Candle">See the code</a><a class="all" href="#agent" data-all>All projects</a></div>
 </div></div></section>
 
 <section id="verimed" data-name="VeriMed" style="--c:#0d2350;--b:#8fe0e8"><div class="pin"><div class="copy">
 <h2>VeriMed</h2>
 <p>A counterfeit pill can look just like the real one. At Cal Hacks 12.0 in 2025, a teammate and I spent the weekend building a phone app for checking a medicine’s pills, packaging and batch code.</p>
 <p>It’s a prototype, made with React Native and TypeScript. Until its detection model is trained on real examples, every scan answers “I can’t tell”, because a confident wrong answer about medicine can hurt someone.</p>
-<div class="go"><a href="https://github.com/Kaderyetto55/Veri-Med-Cal-Hacks-12.0" aria-label="See the code for VeriMed">See the code</a><a class="all" href="#candle" data-all>All projects</a></div>
-</div></div></section>
-
-<section id="triage" data-name="Escalation triage" style="--c:#fff;--b:#3a1a63"><div class="pin"><div class="copy">
-<h2>Escalation triage</h2>
-<p>When a hundred reports land at once, which one does a person open first? This tool sorts them into four levels of urgency by how severe the harm is, how fast it’s spreading and how likely it is to be real.</p>
-<p>In a simulation of 500 shifts with invented reports, opening the most serious first cut late reviews of emergencies from 80% to 1%. Low-risk cases waited longer, and a SQL report shows by how much.</p>
-<div class="go"><a href="https://kaderyetto55.github.io/escalation-triage/">Rank a report</a><a href="https://github.com/Kaderyetto55/escalation-triage" aria-label="See the code for Escalation triage">See the code</a><a class="all" href="#candle" data-all>All projects</a></div>
-</div></div></section>
-
-<section id="agent" data-name="Agent incident investigation" style="--c:#2a1240;--b:#f8b93f"><div class="pin"><div class="copy">
-<h2>Agent incident investigation</h2>
-<p>An AI agent was asked to add up three invoices. One held a planted note, and the agent obeyed it: it emailed the payroll file to a stranger, then reported success without mentioning it.</p>
-<p>I staged the case in a sandbox with a scripted agent and invented data, traced it through the logs with SQL, and wrote it up like a real incident. My detection rule caught 10 of 12 harmful test sessions. It missed the two where the agent misused access it was allowed to have.</p>
-<div class="go"><a href="https://github.com/Kaderyetto55/agent-incident-investigation/blob/main/REPORT.md">Read the report</a><a href="https://github.com/Kaderyetto55/agent-incident-investigation" aria-label="See the code for Agent incident investigation">See the code</a><a class="all" href="#candle" data-all>All projects</a></div>
+<div class="go"><a href="https://github.com/Kaderyetto55/Veri-Med-Cal-Hacks-12.0" aria-label="See the code for VeriMed">See the code</a><a class="all" href="#agent" data-all>All projects</a></div>
 </div></div></section>
 
 <section id="safety" class="right" data-name="AI safety" style="--c:#fff;--b:#b82a17"><div class="pin"><div class="copy">
@@ -260,11 +260,11 @@ main,header,#rail{transition:opacity .35s}
 <h2 id="ptitle">Projects</h2>
 <!-- To add a project: copy one <li>, and point its name at that project's chapter. -->
 <ul>
-<li><span>Chrome extension, 2026</span><a class="name" href="#candle">Brief Candle</a><nav aria-label="Brief Candle links"><a href="https://chromewebstore.google.com/detail/brief-candle/feciilimojmlojfgabejikohpgfilggc">Install</a><a href="https://github.com/Kaderyetto55/brief-candle">Code</a></nav></li>
-<li><span>Moderation model, 2026</span><a class="name" href="#classifier">Toxic content classifier</a><nav aria-label="Toxic content classifier links"><a href="https://kaderyetto55.github.io/toxic-content-classifier/">Try it</a><a href="https://github.com/Kaderyetto55/toxic-content-classifier">Code</a></nav></li>
-<li><span>Phone app prototype, 2025</span><a class="name" href="#verimed">VeriMed</a><nav aria-label="VeriMed links"><a href="https://github.com/Kaderyetto55/Veri-Med-Cal-Hacks-12.0">Code</a></nav></li>
-<li><span>Safety tool, 2026</span><a class="name" href="#triage">Escalation triage</a><nav aria-label="Escalation triage links"><a href="https://kaderyetto55.github.io/escalation-triage/">Try it</a><a href="https://github.com/Kaderyetto55/escalation-triage">Code</a></nav></li>
 <li><span>Staged investigation, 2026</span><a class="name" href="#agent">Agent incident investigation</a><nav aria-label="Agent incident investigation links"><a href="https://github.com/Kaderyetto55/agent-incident-investigation/blob/main/REPORT.md">Report</a><a href="https://github.com/Kaderyetto55/agent-incident-investigation">Code</a></nav></li>
+<li><span>Safety tool, 2026</span><a class="name" href="#triage">Escalation triage</a><nav aria-label="Escalation triage links"><a href="https://kaderyetto55.github.io/escalation-triage/">Try it</a><a href="https://github.com/Kaderyetto55/escalation-triage">Code</a></nav></li>
+<li><span>Moderation model, 2026</span><a class="name" href="#classifier">Toxic content classifier</a><nav aria-label="Toxic content classifier links"><a href="https://kaderyetto55.github.io/toxic-content-classifier/">Try it</a><a href="https://github.com/Kaderyetto55/toxic-content-classifier">Code</a></nav></li>
+<li><span>Chrome extension, 2026</span><a class="name" href="#candle">Brief Candle</a><nav aria-label="Brief Candle links"><a href="https://chromewebstore.google.com/detail/brief-candle/feciilimojmlojfgabejikohpgfilggc">Install</a><a href="https://github.com/Kaderyetto55/brief-candle">Code</a></nav></li>
+<li><span>Phone app prototype, 2025</span><a class="name" href="#verimed">VeriMed</a><nav aria-label="VeriMed links"><a href="https://github.com/Kaderyetto55/Veri-Med-Cal-Hacks-12.0">Code</a></nav></li>
 </ul>
 <p class="more"><a href="https://github.com/Kaderyetto55?tab=repositories">More on GitHub</a></p>
 </div><button id="close" type="button">Close</button></dialog>
@@ -604,14 +604,14 @@ const SCENES=[
 {p:[0,0,1.5],q:[0,.6,-3],l:[-1.6,0,-10],m:[1,.6,-12],top:'#f4f5ff',bot:'#d3d9ff',disc:[0,0,0,0],dc:'#ffffff',w:.075,fog:.02,sh:[-.34,.2]},
 {p:[0,0,8],q:[1.2,.6,-16],l:[1,1,-30],m:[0,0,-50],top:'#0d0a3c',bot:'#1d1266',disc:[.12,.05,.02,.75],dc:'#b9b4ff',w:.05,fog:.022,sh:[.12,.1]},
 {p:[1.5,7.2,12.5],q:[-3.5,5,8.5],l:[1.2,.4,-2],m:[2,1.2,-3],top:'#3d58ea',bot:'#2030b4',disc:[0,0,0,0],dc:'#ffffff',w:.03,fog:.028,sh:[.34,.42]},
-{p:[0,2,12.5],q:[0,.6,10.5],l:[0,.9,0],m:[0,-.4,0],top:'#0f0805',bot:'#2a180e',disc:[0,0,.01,.7],dc:'#c4703a',w:.05,fog:.008,sh:[.42,.22]},
-{p:[1.5,1,14],q:[-2.5,-.2,11.5],l:[0,-.4,0],m:[.6,-.6,0],top:'#fbeadb',bot:'#ecc9ae',disc:[0,0,0,0],dc:'#ffffff',w:.05,fog:.012,sh:[-.5,.36]},
-{p:[1.6,1.6,14.5],q:[-1.8,.5,12.4],l:[0,-.2,0],m:[0,-.1,0],top:'#c9f6f3',bot:'#62c3d6',disc:[0,0,0,0],dc:'#ffffff',w:.046,fog:.016,sh:[.42,.36]},
+{p:[6.2,5.4,14.5],q:[1.2,4.4,13.6],l:[2.7,1.6,0],m:[3.3,2.2,0],top:'#ffdc72',bot:'#f1a032',disc:[0,0,0,0],dc:'#ffffff',w:.046,fog:.012,sh:[.76,.36]},
 {p:[-4,2.4,15],q:[4.5,.6,13],l:[0,.8,0],m:[0,-.2,0],top:'#5a2b92',bot:'#2a1150',disc:[0,0,0,0],dc:'#ffffff',w:.055,fog:.013,sh:[.4,.32]},
-{p:[6.2,5.4,14.5],q:[1.2,4.4,13.6],l:[2.7,1.6,0],m:[3.3,2.2,0],top:'#ffdc72',bot:'#f1a032',disc:[0,0,0,0],dc:'#ffffff',w:.046,fog:.012,sh:[.62,.3]},
+{p:[1.5,1,14],q:[-2.5,-.2,11.5],l:[0,-.4,0],m:[.6,-.6,0],top:'#fbeadb',bot:'#ecc9ae',disc:[0,0,0,0],dc:'#ffffff',w:.05,fog:.012,sh:[-.5,.36]},
+{p:[0,2,12.5],q:[0,.6,10.5],l:[0,.9,0],m:[0,-.4,0],top:'#0f0805',bot:'#2a180e',disc:[0,0,.01,.7],dc:'#c4703a',w:.05,fog:.008,sh:[.42,.22]},
+{p:[1.6,1.6,14.5],q:[-1.8,.5,12.4],l:[0,-.2,0],m:[0,-.1,0],top:'#c9f6f3',bot:'#62c3d6',disc:[0,0,0,0],dc:'#ffffff',w:.046,fog:.016,sh:[.42,.36]},
 {p:[0,0,15],q:[1.5,1.6,11.5],l:[0,0,0],m:[0,0,0],top:'#e64a2c',bot:'#a8230f',disc:[0,0,.01,.6],dc:'#ffb36b',w:.036,fog:.016,sh:[-.46,.36]},
 {p:[1,-1,10.5],q:[0,-.4,13],l:[1.6,.6,0],m:[.6,0,0],top:'#333fb8',bot:'#141957',disc:[0,0,0,0],dc:'#ffffff',w:.07,fog:.012,sh:[.1,.12]}];
-[0,11,1,2,3,4,5,6,7,12,8,13,9,10].forEach((id,i)=>SCENES[i].id=id); // which shape() each chapter draws
+[0,11,1,2,3,4,5,13,8,7,6,12,9,10].forEach((id,i)=>SCENES[i].id=id); // which shape() each chapter draws
 const END=SCENES.length-1;
 const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);
 for(const s of SCENES)for(const k of['top','bot','dc'])s[k]=hex(s[k]);
