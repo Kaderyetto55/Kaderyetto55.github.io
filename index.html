@@ -174,8 +174,8 @@ body{font-size:16px;line-height:1.48}
 <section id="classifier" class="right" data-name="Toxic content classifier" style="--c:#33130c;--b:#f3dfcd"><div class="pin"><div class="copy">
 <h2>Toxic content classifier</h2>
 <p>A moderation model you can question. Type a comment and it shows which words moved the score.</p>
-<p>It also gets things wrong: it rated a neutral headline about a political debate as more toxic than a direct insult. The page lets you test that bias yourself.</p>
-<p>Next to an AI reviewer on the same 188 comments, it wrongly flagged 26 of 48 neutral sentences about politics and identity. It can sort a queue, but it should never decide alone.</p>
+<p>It also gets things wrong: it rated a neutral headline about a political debate as more toxic than a direct insult.</p>
+<p>So I tested it beside an AI reviewer on the same 188 comments. It wrongly flagged 26 of the 48 neutral sentences about politics and identity. It can sort a queue, but it shouldn’t decide alone.</p>
 <div class="go"><a href="https://kaderyetto55.github.io/toxic-content-classifier/">Try the model</a><a href="https://github.com/Kaderyetto55/toxic-content-classifier" aria-label="See the code for the toxic content classifier">See the code</a><a class="all" href="#candle" data-all>All projects</a></div>
 </div></div></section>
 
@@ -190,15 +190,20 @@ body{font-size:16px;line-height:1.48}
 <h2>Escalation triage</h2>
 <p>When a hundred reports land at once, which one does a person open first? This tool sorts them into four levels of urgency by how severe the harm is, how fast it’s spreading and how likely it is to be real.</p>
 <p>In a simulation of 500 shifts with invented reports, opening the most serious first cut late reviews of emergencies from 80% to 1%. Low-risk cases waited longer, and a SQL report shows by how much.</p>
-<div class="go"><a href="https://github.com/Kaderyetto55/escalation-triage" aria-label="See the code for Escalation triage">See the code</a><a class="all" href="#candle" data-all>All projects</a></div>
+<div class="go"><a href="https://kaderyetto55.github.io/escalation-triage/">Rank a report</a><a href="https://github.com/Kaderyetto55/escalation-triage" aria-label="See the code for Escalation triage">See the code</a><a class="all" href="#candle" data-all>All projects</a></div>
+</div></div></section>
+
+<section id="agent" data-name="Agent incident investigation" style="--c:#2a1240;--b:#f8b93f"><div class="pin"><div class="copy">
+<h2>Agent incident investigation</h2>
+<p>An AI agent was asked to add up three invoices. One held a planted note, and the agent obeyed it: it emailed the payroll file to a stranger, then reported success without mentioning it.</p>
+<p>I staged the case in a sandbox with a scripted agent and invented data, traced it through the logs with SQL, and wrote it up like a real incident. My detection rule caught 10 of 12 harmful test sessions. It missed the two where the agent misused access it was allowed to have.</p>
+<div class="go"><a href="https://github.com/Kaderyetto55/agent-incident-investigation/blob/main/REPORT.md">Read the report</a><a href="https://github.com/Kaderyetto55/agent-incident-investigation" aria-label="See the code for Agent incident investigation">See the code</a><a class="all" href="#candle" data-all>All projects</a></div>
 </div></div></section>
 
 <section id="safety" class="right" data-name="AI safety" style="--c:#fff;--b:#b82a17"><div class="pin"><div class="copy">
 <h2>Now I want to work on AI safety</h2>
 <p>AI is moving into healthcare, infrastructure, finance and everyday decisions. When it fails there, by accident, through misuse, or by drifting from what people want, a small flaw can hurt a lot of people fast.</p>
-<p>I saw a small version in my own classifier, which learned the wrong lesson from its data. In trust and safety, I want to help catch flaws like that before they reach people.</p>
-<p>My newest project is a staged case: an AI agent leaks a payroll file in a sandbox, and its logs show how. You can read the incident report.</p>
-<div class="go"><a href="https://github.com/Kaderyetto55/agent-incident-investigation/blob/main/REPORT.md">Read the report</a><a class="all" href="#candle" data-all>All projects</a></div>
+<p>I’ve seen small versions in my own projects: a classifier that learned the wrong lesson from its data, and a staged agent that obeyed a stranger’s note. In trust and safety, I want to help catch flaws like that before they reach people.</p>
 </div></div></section>
 
 <style>
@@ -249,7 +254,7 @@ main,header,#rail{transition:opacity .35s}
 #projects li>span{grid-column:1;font-size:14px}#projects .name{grid-column:1;font-size:23px}
 #projects nav{grid-column:2;grid-row:1/3;align-self:center}#projects .more{margin-top:14px}
 }
-@media(max-height:520px){#projects{padding-block:52px 12px}#projects[open]{align-items:flex-start}#projects h2{position:static;font-size:16px!important}#projects li{padding:7px 0 9px;grid-template-columns:12rem minmax(0,1fr) auto}#projects li>span,#projects .name,#projects nav{grid-column:auto;grid-row:auto}#projects .name{font-size:22px}#projects::before{background:linear-gradient(90deg,var(--pb) 40%,transparent 90%)}#projects .more{margin-top:10px}}
+@media(max-height:520px){#projects{padding-block:52px 12px}#projects[open]{align-items:flex-start}#projects h2{position:static;font-size:16px!important}#projects li{padding:3px 0 5px;grid-template-columns:12rem minmax(0,1fr) auto}#projects li>span,#projects .name,#projects nav{grid-column:auto;grid-row:auto}#projects .name{font-size:19px!important}#projects nav a{min-height:36px}#projects::before{opacity:1;background:linear-gradient(90deg,var(--pb) 74%,transparent)}#projects .more{margin-top:10px}}
 </style>
 <dialog id="projects" aria-labelledby="ptitle" tabindex="-1"><div>
 <h2 id="ptitle">Projects</h2>
@@ -258,8 +263,8 @@ main,header,#rail{transition:opacity .35s}
 <li><span>Chrome extension, 2026</span><a class="name" href="#candle">Brief Candle</a><nav aria-label="Brief Candle links"><a href="https://chromewebstore.google.com/detail/brief-candle/feciilimojmlojfgabejikohpgfilggc">Install</a><a href="https://github.com/Kaderyetto55/brief-candle">Code</a></nav></li>
 <li><span>Moderation model, 2026</span><a class="name" href="#classifier">Toxic content classifier</a><nav aria-label="Toxic content classifier links"><a href="https://kaderyetto55.github.io/toxic-content-classifier/">Try it</a><a href="https://github.com/Kaderyetto55/toxic-content-classifier">Code</a></nav></li>
 <li><span>Phone app prototype, 2025</span><a class="name" href="#verimed">VeriMed</a><nav aria-label="VeriMed links"><a href="https://github.com/Kaderyetto55/Veri-Med-Cal-Hacks-12.0">Code</a></nav></li>
-<li><span>Safety tool, 2026</span><a class="name" href="#triage">Escalation triage</a><nav aria-label="Escalation triage links"><a href="https://github.com/Kaderyetto55/escalation-triage">Code</a></nav></li>
-<li><span>Staged investigation, 2026</span><a class="name" href="#safety">Agent incident investigation</a><nav aria-label="Agent incident investigation links"><a href="https://github.com/Kaderyetto55/agent-incident-investigation/blob/main/REPORT.md">Report</a><a href="https://github.com/Kaderyetto55/agent-incident-investigation">Code</a></nav></li>
+<li><span>Safety tool, 2026</span><a class="name" href="#triage">Escalation triage</a><nav aria-label="Escalation triage links"><a href="https://kaderyetto55.github.io/escalation-triage/">Try it</a><a href="https://github.com/Kaderyetto55/escalation-triage">Code</a></nav></li>
+<li><span>Staged investigation, 2026</span><a class="name" href="#agent">Agent incident investigation</a><nav aria-label="Agent incident investigation links"><a href="https://github.com/Kaderyetto55/agent-incident-investigation/blob/main/REPORT.md">Report</a><a href="https://github.com/Kaderyetto55/agent-incident-investigation">Code</a></nav></li>
 </ul>
 <p class="more"><a href="https://github.com/Kaderyetto55?tab=repositories">More on GitHub</a></p>
 </div><button id="close" type="button">Close</button></dialog>
@@ -406,6 +411,20 @@ vec3 shape(int s,float f,float i,float k,float K,float v,float r,float h,float L
     float x=f<.5?a*36.:b*36.,z=f<.5?b*32.-6.:a*32.-6.,y=land(x,z);
     gS=.55+.28*y;return vec3(x,y,z);
   }
+  if(s==13){ // a wall of doorways: work goes through its own door, the red thread goes through one it was never given
+    if(h>.5){
+      const vec3 Q[11]=vec3[11](vec3(1.7,.9,13.),vec3(1.6,.9,8.),vec3(1.6,1.,4.),vec3(2.1,1.1,2.4),vec3(3.6,1.2,2.2),vec3(4.7,1.2,.9),vec3(4.8,1.3,-1.6),vec3(5.7,3.2,-2.6),vec3(6.3,6.1,-.9),vec3(8.2,6.9,1.6),vec3(13.,8.4,3.5));
+      float u=clamp(v,0.,1.)*7.999,n=floor(u),t=u-n;int j=int(n);
+      vec3 A=Q[j],C=Q[j+1],D=Q[j+2],E=Q[min(j+3,10)];
+      gW=.9+.6*exp(-pow((fract(v*9.)-.5)*9.,2.)); // nine knots, one for each step in the log
+      return .5*(2.*C+(D-A)*t+(2.*A-5.*C+4.*D-E)*t*t+(3.*C-A-3.*D+E)*t*t*t)+vec3(0.,.05*sin(uT*1.2+v*9.),0.);}
+    if(f<.5){ // the wall
+      float x=a*13.2,d=abs(mod(x+6.4,3.2)-1.6),arch=d<.95?2.35+.9*sqrt(max(0.,1.-d*d/.9025)):-.35;
+      gW=.78;gS=.72+.3*r;return vec3(x,mix(arch,5.1,v),0.);}
+    float g=mod(k,3.),r2=h1(k*3.1+5.),r3=h1(k*7.7+9.),z=mix(13.,-13.,v),sp=1.+.07*max(0.,abs(z)-1.);
+    gW=.8;gS=.75+.4*r2;
+    return vec3(-4.8+3.2*g+(r3-.5)*1.25*sp+.1*sin(z*.7+k),.02+r2*1.45+.08*sin(z*.9-uT*1.6+k*2.),z);
+  }
   if(s==12){ // two capsules under a scanner: only one holds together
     float scan=mix(-3.1,3.3,L);
     if(h>.5){float an=v*P;return vec3(cos(an)*3.75,scan+.05*sin(an*2.+uT),sin(an)*1.95);}
@@ -492,6 +511,7 @@ const vec3 RED=vec3(1.,.27,.17);
 // how much of the thread exists here (weave gaps, spaces between words)
 float there(int s){
   float f=vId.x,k=vId.y,v=vSV.y;
+  if(vId.w>.5&&s==13)return v<mix(.4,1.02,s==uA?uLA:uLB)?1.:0.; // it gets further as you scroll
   if(vId.w>.5&&s!=3)return 1.;
   if(s==0||s==10){float j=floor(clamp(v,0.,.9999)*(f<.5?uN.y:uN.x));
     if(s==10){float ed=mix(.62,.3,s==uA?uLA:uLB);if(f<.5?v<ed:(k+.5)/uN.y<ed)return 1.;}
@@ -537,6 +557,9 @@ vec3 col(int s,vec3 p,float g){
     return z<.5?vec3(.13,.17,.6):z<.74?vec3(.36,.45,.95):z<.9?vec3(.5,.24,.72):vec3(.05,.45,.62);}
   if(s==4)return mix(vec3(.17,.12,.62),mix(vec3(.45,.5,1.),vec3(.95,.93,1.),smoothstep(.75,1.15,g)),clamp(g,0.,1.));
   if(s==5)return mix(vec3(.38,.5,1.),mix(vec3(1.),RED,smoothstep(2.2,4.2,p.y)),clamp(g*.75-.1,0.,1.));
+  if(s==13){
+    if(f<.5)return mix(vec3(.2,.09,.38),vec3(.33,.16,.56),r)*g;
+    float b=mod(k,3.);return (b<1.?vec3(1.,.97,.9):b<2.?vec3(.2,.27,.82):vec3(.98,.98,1.))*g;}
   if(s==12){
     if(f<.5){float sd=mod(k,2.),t=sd*smoothstep(.2,1.1,length(p.xz-vec2(1.65,0.))-1.05);
       vec3 cap=v>.5?vec3(.16,.2,.74):vec3(.98,.98,1.);return mix(cap,vec3(1.,.42,.3),clamp(t,0.,1.))*g;}
@@ -585,9 +608,10 @@ const SCENES=[
 {p:[1.5,1,14],q:[-2.5,-.2,11.5],l:[0,-.4,0],m:[.6,-.6,0],top:'#fbeadb',bot:'#ecc9ae',disc:[0,0,0,0],dc:'#ffffff',w:.05,fog:.012,sh:[-.5,.36]},
 {p:[1.6,1.6,14.5],q:[-1.8,.5,12.4],l:[0,-.2,0],m:[0,-.1,0],top:'#c9f6f3',bot:'#62c3d6',disc:[0,0,0,0],dc:'#ffffff',w:.046,fog:.016,sh:[.42,.36]},
 {p:[-4,2.4,15],q:[4.5,.6,13],l:[0,.8,0],m:[0,-.2,0],top:'#5a2b92',bot:'#2a1150',disc:[0,0,0,0],dc:'#ffffff',w:.055,fog:.013,sh:[.4,.32]},
+{p:[6.2,5.4,14.5],q:[1.2,4.4,13.6],l:[2.7,1.6,0],m:[3.3,2.2,0],top:'#ffdc72',bot:'#f1a032',disc:[0,0,0,0],dc:'#ffffff',w:.046,fog:.012,sh:[.62,.3]},
 {p:[0,0,15],q:[1.5,1.6,11.5],l:[0,0,0],m:[0,0,0],top:'#e64a2c',bot:'#a8230f',disc:[0,0,.01,.6],dc:'#ffb36b',w:.036,fog:.016,sh:[-.46,.36]},
 {p:[1,-1,10.5],q:[0,-.4,13],l:[1.6,.6,0],m:[.6,0,0],top:'#333fb8',bot:'#141957',disc:[0,0,0,0],dc:'#ffffff',w:.07,fog:.012,sh:[.1,.12]}];
-[0,11,1,2,3,4,5,6,7,12,8,9,10].forEach((id,i)=>SCENES[i].id=id); // which shape() each chapter draws
+[0,11,1,2,3,4,5,6,7,12,8,13,9,10].forEach((id,i)=>SCENES[i].id=id); // which shape() each chapter draws
 const END=SCENES.length-1;
 const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);
 for(const s of SCENES)for(const k of['top','bot','dc'])s[k]=hex(s[k]);
