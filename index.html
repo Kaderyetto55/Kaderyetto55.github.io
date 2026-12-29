@@ -63,7 +63,22 @@ section{position:relative;overflow-x:clip;height:215vh;height:215svh}
 section:last-of-type{height:150vh;height:150svh}
 .pin{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:center;padding:84px clamp(16px,4vw,60px) clamp(28px,6vh,64px);color:var(--c)}
 .copy{position:relative;width:min(100%,35rem)}
-.copy::before{content:"";position:absolute;z-index:-1;inset:-120px -150px;background:radial-gradient(closest-side,var(--b) 52%,transparent);opacity:.9}
+.copy::before{content:"";position:absolute;z-index:-1;inset:-110px -130px;background:radial-gradient(closest-side,var(--b) 52%,transparent);opacity:.9}#safety .copy::before{opacity:.97}
+@media(min-width:821px){
+:is(#home,#guinea,#california,#degree,#ai,#intel,#contact) .copy::before{display:none}
+:is(#home,#guinea,#california,#degree,#ai,#intel,#contact) .pin::before{content:"";position:absolute;z-index:0;inset:0;opacity:.93;background:linear-gradient(90deg,var(--b) 24%,transparent 62%)}
+#degree .pin::before{background:linear-gradient(270deg,var(--b) 34%,transparent 66%)}
+#intel .pin::before{background:linear-gradient(90deg,var(--b) 40%,transparent 72%)}
+:is(#home,#contact,#guinea) .pin::before{background:linear-gradient(transparent 36%,var(--b) 86%)}
+#contact .pin::before{background:linear-gradient(transparent 26%,var(--b) 72%)}
+}
+@media(min-width:821px) and (max-height:700px){:is(#home,#contact) .pin::before{background:linear-gradient(transparent 8%,var(--b) 58%)}}
+@media(min-width:821px) and (max-height:520px){
+:is(#california,#ai) .pin::before{background:linear-gradient(90deg,var(--b) 62%,transparent)}
+#degree .pin::before{background:linear-gradient(270deg,var(--b) 74%,transparent)}
+#intel .pin::before{background:var(--b);opacity:.86}
+#contact .pin::before{background:linear-gradient(transparent,var(--b) 45%)}
+}
 .right .pin{justify-content:flex-end;padding-right:clamp(16px,7vw,150px)}
 .low .pin{align-items:flex-end}
 .go{display:flex;flex-wrap:wrap;gap:12px;margin-top:1.6em}
@@ -101,7 +116,7 @@ body{font-size:16px;line-height:1.48}
 </style>
 <section id="home" class="low" data-name="Beginning" style="--c:#fff;--b:#141957"><div class="pin"><div class="copy">
 <h1>Abdoul Kader Camara</h1>
-<p>I build with AI, and I want to help keep it safe. Here is how I got here, told with one piece of cloth.</p>
+<p>I build with AI, and I want to work on keeping it safe. This is how I got here.</p>
 <p class="hint"><i></i>Scroll and follow the red thread</p>
 </div></div></section>
 
@@ -125,9 +140,8 @@ body{font-size:16px;line-height:1.48}
 </div></div></section>
 
 <section id="ai" data-name="The AI wave" style="--c:#fff;--b:#0d0a3c"><div class="pin"><div class="copy">
-<h2>Then AI rewrote the job I trained for</h2>
-<p>It changed software engineering careers just as mine was starting. I could wait for the old path to come back, or learn to work with what replaced it.</p>
-<p>I chose to build. AI models and agents are now part of how I make things, from first idea to published product.</p>
+<h2>AI changed the job I trained for</h2>
+<p>Software engineering shifted just as my career in it was starting, so I changed how I work. I use AI models and agents to build now, and some of the projects below came out of that.</p>
 </div></div></section>
 
 <style>
@@ -138,16 +152,16 @@ body{font-size:16px;line-height:1.48}
 @media(max-width:820px){#intel dl{gap:10px 16px;margin-top:.9em}#intel dd{font-size:14px;line-height:1.36}#intel small{margin-top:.9em;font-size:13px}#intel h2{font-size:30px}#intel p{margin-top:.6em}}
 </style>
 <section id="intel" data-name="Intelligence" style="--c:#fff;--b:#2436c4"><div class="pin"><div class="copy">
-<h2>Finding the signal at Anthropic</h2>
+<h2>Threat intelligence at Anthropic</h2>
 <p class="role">Threat Intelligence Analyst and GSOC Operations, contract. San Francisco, 2024 to 2026.</p>
 <dl>
-<div><dt>Threat intelligence</dt><dd>Tracked world events, online threats and persons of concern, building timelines and risk indicators.</dd></div>
+<div><dt>Monitoring</dt><dd>Tracked world events, online threats and persons of concern, building timelines and risk indicators.</dd></div>
 <div><dt>GSOC operations</dt><dd>In the security operations center, triaged and escalated incidents, updated response leads and trained operators.</dd></div>
 <div><dt>Assessments</dt><dd>Wrote travel, event and protest assessments for leadership and security teams.</dd></div>
 <div><dt>Trust &amp; Safety</dt><dd>Supported the team with sourced answers to its requests for information.</dd></div>
 </dl>
 <p class="built">Built internal tools that made incident reporting and escalation faster.</p>
-<small>Described in general terms, with no case details.</small>
+<small>Case details stay confidential.</small>
 </div></div></section>
 
 <section id="candle" data-name="Brief Candle" style="--c:#f1e9e1;--b:#1c110b"><div class="pin"><div class="copy">
@@ -160,7 +174,7 @@ body{font-size:16px;line-height:1.48}
 <section id="classifier" class="right" data-name="Toxic content classifier" style="--c:#33130c;--b:#f3dfcd"><div class="pin"><div class="copy">
 <h2>Toxic content classifier</h2>
 <p>A moderation model you can question. Type a comment and it shows which words moved the score.</p>
-<p>The most useful result was its mistake: it rated a neutral headline about a political debate as more toxic than a direct insult. The page lets you test that bias yourself.</p>
+<p>It also gets things wrong: it rated a neutral headline about a political debate as more toxic than a direct insult. The page lets you test that bias yourself.</p>
 <div class="go"><a href="https://kaderyetto55.github.io/toxic-content-classifier/">Try the model</a><a href="https://github.com/Kaderyetto55/toxic-content-classifier" aria-label="See the code for the toxic content classifier">See the code</a><a class="all" href="#candle" data-all>All projects</a></div>
 </div></div></section>
 
@@ -180,8 +194,8 @@ body{font-size:16px;line-height:1.48}
 
 <section id="safety" class="right" data-name="AI safety" style="--c:#fff;--b:#b82a17"><div class="pin"><div class="copy">
 <h2>Now I want to work on AI safety</h2>
-<p>AI safety keeps powerful, fast-moving systems from causing real-world harm, whether through accidents, deliberate misuse, or goals that drift from what people want. As AI moves into healthcare, infrastructure, finance and everyday decisions, small flaws scale up fast.</p>
-<p>I saw a small version in my own classifier, which learned the wrong lesson from its data. In trust and safety, I want to help catch those flaws before they reach people.</p>
+<p>AI is moving into healthcare, infrastructure, finance and everyday decisions. When it fails there, by accident, through misuse, or by drifting from what people want, a small flaw can hurt a lot of people fast.</p>
+<p>I saw a small version in my own classifier, which learned the wrong lesson from its data. In trust and safety, I want to help catch flaws like that before they reach people.</p>
 </div></div></section>
 
 <style>
@@ -205,6 +219,7 @@ body{font-size:16px;line-height:1.48}
 main,header,#rail{transition:opacity .35s}
 .listing{overflow:hidden}.listing :is(main,header,#rail){opacity:0}
 #projects{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;padding:84px clamp(16px,4vw,60px) 40px;overflow:auto;background:none;color:var(--pc);transition:--pb .7s,--pc .5s}
+#projects:focus{outline:none}
 #projects::backdrop{background:none}
 #projects[open]{display:flex;align-items:center}
 #projects::before{content:"";position:fixed;inset:0;background:linear-gradient(90deg,var(--pb) calc(4vw + var(--w)),transparent calc(4vw + var(--w) + 15rem));opacity:.96}
@@ -214,9 +229,8 @@ main,header,#rail{transition:opacity .35s}
 #projects ul{list-style:none;margin:10px 0 0;padding:0}
 #projects li{position:relative;display:grid;grid-template-columns:12rem minmax(0,1fr) auto;align-items:baseline;column-gap:20px;padding:22px 0 26px}
 #projects li>span{font-size:15px;line-height:1.35}
-#projects .name{font-size:clamp(25px,2.7vw,40px);font-weight:750;font-stretch:120%;letter-spacing:-.02em;line-height:1.08;text-decoration:none;justify-self:start;transition:translate .35s}
+#projects .name{font-size:clamp(25px,2.7vw,40px);font-weight:750;font-stretch:120%;letter-spacing:-.02em;line-height:1.08;text-decoration:none;justify-self:start}
 #projects .name::after{content:"";position:absolute;inset:0}
-#projects .on .name{translate:12px}
 #projects nav{position:relative;z-index:1;display:flex;gap:4px}
 #projects nav a{min-height:44px;padding:0 9px;display:inline-flex;align-items:center;font-size:15px;font-weight:600;text-underline-offset:4px}
 #projects svg{position:absolute;left:0;bottom:-10px;width:100%;height:20px;overflow:visible;pointer-events:none}
@@ -227,14 +241,14 @@ main,header,#rail{transition:opacity .35s}
 .nogl #projects{background:var(--pb)}
 @media(max-width:820px){
 #projects[open]{align-items:flex-end}#projects{padding-bottom:22px}#projects>div{width:100%}
-#projects::before{background:linear-gradient(transparent 18%,var(--pb) 46%)}
+#projects::before{opacity:1;background:linear-gradient(transparent 32%,var(--pb) 54%)}
 #projects li{grid-template-columns:minmax(0,1fr) auto;padding:12px 0 15px;row-gap:1px}
 #projects li>span{grid-column:1;font-size:14px}#projects .name{grid-column:1;font-size:23px}
 #projects nav{grid-column:2;grid-row:1/3;align-self:center}#projects .more{margin-top:14px}
 }
 @media(max-height:520px){#projects{padding-block:52px 12px}#projects[open]{align-items:flex-start}#projects h2{position:static;font-size:16px!important}#projects li{padding:7px 0 9px;grid-template-columns:12rem minmax(0,1fr) auto}#projects li>span,#projects .name,#projects nav{grid-column:auto;grid-row:auto}#projects .name{font-size:22px}#projects::before{background:linear-gradient(90deg,var(--pb) 40%,transparent 90%)}#projects .more{margin-top:10px}}
 </style>
-<dialog id="projects" aria-labelledby="ptitle"><div>
+<dialog id="projects" aria-labelledby="ptitle" tabindex="-1"><div>
 <h2 id="ptitle">Projects</h2>
 <!-- To add a project: copy one <li>, and point its name at that project's chapter. -->
 <ul>
@@ -392,12 +406,12 @@ vec3 shape(int s,float f,float i,float k,float K,float v,float r,float h,float L
     float scan=mix(-3.1,3.3,L);
     if(h>.5){float an=v*P;return vec3(cos(an)*3.75,scan+.05*sin(an*2.+uT),sin(an)*1.95);}
     if(f<.5){
-      float sd=mod(k,2.),n=floor(k*.5),an=(n+.5)/(K*.5)*P+uT*.12*(sd*2.-1.),H=2.75,R=1.18;
+      float sd=mod(k,2.),n=floor(k*.5),an=(n+.5)/(K*.5)*P+uT*.12*(sd*2.-1.),H=2.75,R=1.18;gW=.86;
       float y=-cos(clamp(v,0.,1.)*3.14159)*H,e=max(0.,abs(y)-(H-R))/R,rr=R*sqrt(max(0.,1.-e*e))*(y>0.?1.05:1.);
       gS=.6+.5*(.5+.5*sin(an+.8));
       vec3 o=vec3(cos(an)*rr,y,sin(an)*rr);
       if(sd>.5){float t=smoothstep(scan+.1,scan-1.1,y)*(.25+.95*r*r); // the counterfeit frays once the ring has passed
-        o+=t*vec3(cos(an)*(.9+.7*sin(v*17.+k)),.6*sin(v*11.+k*1.7+uT*.6),sin(an)*(.9+.7*cos(v*13.+k)));gW=1.-.25*t;}
+        o+=t*vec3(cos(an)*(.9+.7*sin(v*17.+k)),.6*sin(v*11.+k*1.7+uT*.6),sin(an)*(.9+.7*cos(v*13.+k)));gW=.86-.15*t;}
       float tl=sd>.5?-.14:.1;o.xy=mat2(cos(tl),sin(tl),-sin(tl),cos(tl))*o.xy;
       return o+vec3((sd*2.-1.)*1.65,.1*sin(uT*.8+sd*2.),0.);}
     if(i<.6){ // a blister sheet of tablets, each one thread wound flat
@@ -407,12 +421,12 @@ vec3 shape(int s,float f,float i,float k,float K,float v,float r,float h,float L
   }
   if(s==6){
     float top=mix(3.1,-1.7,L),sw=.16*sin(uT*2.1)+.07*sin(uT*5.3);
-    if(h>.5)return vec3(sw*v*.2,top-.1+v*.75,0.);
+    if(h>.5){gW=.3;return vec3(sw*v*.2,top-.1+v*.75,0.);}
     if(f<.5){float an=i*P,e=.16*sin(an*3.+1.)+.1*sin(an*7.);
       float R=1.5+.07*sin(an*5.)*smoothstep(.4,1.,v)+.35*pow(1.-v,9.);
-      gS=.42+.62*(.5+.5*sin(an+.7))+.7*pow(v,5.);
+      gW=.56;gS=.5+.5*(.5+.5*sin(an+.7))+.75*pow(v,4.);
       return vec3(cos(an)*R,mix(-5.2,top+e,v),sin(an)*R);}
-    if(i<.6){float an=i/.6*P,q=v,R=(.66*pow(sin(3.14159*pow(q,.62)),1.15))*(1.+.05*sin(uT*7.+q*6.));gS=2.;
+    if(i<.6){float an=i/.6*P,q=v,R=(.66*pow(sin(3.14159*pow(q,.62)),1.15))*(1.+.05*sin(uT*7.+q*6.));gS=2.;gW=.64;
       return vec3(cos(an)*R+sw*q*q*1.6,top+.38+q*2.5,sin(an)*R);}
     float q=(i-.6)/.4,an=v*P;gS=1.25;
     return vec3(cos(an)*1.5*q,top-.02+.12*q,sin(an)*1.5*q);
@@ -459,7 +473,7 @@ void main(){
   vec2 asp=vec2(uAsp,1.),n=c.xy/max(c.w,.05),t=(d.xy/max(d.w,.05)-n)*asp;
   if(dot(t,t)<1e-12)t=vec2(0.,1.); t=normalize(t); vec2 nr=vec2(-t.y,t.x);
   float w=mix(uWA*wa,uWB*wb,m)*(h>.5?2.6:1.)*uPx/max(c.w,.05);
-  w=clamp(w,(h>.5?3.4:1.1)/uRes.y,.12);
+  w=clamp(w,(h>.5?3.4:1.1)/uRes.y,mix(.11,.034,sin(m*3.14159)));
   vec2 off=(n-uPt.xy)*asp;float l2=dot(off,off);
   vec2 push=off/sqrt(l2+.002)*exp(-l2*16.)*uPt.z*.13;
   float rd=length((n-uRip.xy)*asp)-uRip.z*1.5;
@@ -524,8 +538,8 @@ vec3 col(int s,vec3 p,float g){
       vec3 cap=v>.5?vec3(.16,.2,.74):vec3(.98,.98,1.);return mix(cap,vec3(1.,.42,.3),clamp(t,0.,1.))*g;}
     if((k+.5)/uN.y<.6)return mix(vec3(.55,.84,.88),vec3(.86,.98,.97),r)*g;
     return vec3(.06,.13,.36);}
-  if(s==6){ if(f>.5&&(k+.5)/uN.y<.6)return mix(vec3(1.,.52,.2),vec3(1.,.96,.82),smoothstep(.75,.1,v)*.85+.15);
-    return mix(vec3(.3,.16,.09),vec3(.96,.87,.76),clamp(g*.72,0.,1.));}
+  if(s==6){ if(f>.5&&(k+.5)/uN.y<.6)return mix(mix(vec3(1.,.66,.24),vec3(1.,.95,.74),smoothstep(0.,.3,v)),vec3(1.,.47,.13),smoothstep(.38,.98,v));
+    return mix(vec3(.42,.22,.12),vec3(1.,.9,.76),clamp(g*.78,0.,1.));}
   if(s==7){float bad=step(r,.24);vec3 n=mix(vec3(.42,.21,.13),vec3(.77,.5,.36),h1(k*7.7+f*5.));
     return mix(n,bad>.5?vec3(.88,.16,.1):vec3(.2,.22,.62)*(.8+.5*g),smoothstep(-2.,3.,p.x));}
   if(s==8){vec3 u=r<.07?RED:r<.24?vec3(1.,.58,.5):r<.56?vec3(.84,.72,1.):vec3(.55,.42,.86);
@@ -533,13 +547,15 @@ vec3 col(int s,vec3 p,float g){
   if(vId.w>.5)return vec3(.08,.1,.45);
   return length(p)<2.?mix(vec3(1.,.8,.5),vec3(1.,.97,.88),r):vec3(1.,.95,.92)*g;
 }
+// flames and the sphere's core make their own light
+float glow(int s,vec3 p){return s==6?step(.5,vId.x)*step((vId.y+.5)/uN.y,.6)*(1.-vId.w):s==9?step(length(p),2.):0.;}
 void main(){
   int B=uB; float pr=mix(there(uA),uM>0.?there(B):0.,vM);
   if(pr<.5)discard;
   vec3 c=mix(col(uA,vA,vShA),col(B,vB,vShB),vM);
   float s=vSV.x,y=sqrt(max(0.,1.-s*s)),lit=.5+.5*y+.16*s;
   float tw=.94+.06*sin(vSV.y*1500.+s*2.4);
-  c*=lit*tw; c+=.1*pow(y,8.)*c;
+  c*=mix(lit*tw,.86+.14*y,mix(glow(uA,vA),glow(B,vB),vM)); c+=.1*pow(y,8.)*c;
   vec2 n=gl_FragCoord.xy/uRes*2.-1.; float d=1./gl_FragCoord.w;
   c=mix(c,sky(n),clamp(1.-exp(-pow(d*uFog,1.7)),0.,1.));
   o=vec4(c,1.);
@@ -557,7 +573,7 @@ const SCENES=[
 {p:[0,-1.5,11.5],q:[1.8,-.8,9.2],l:[0,.2,0],m:[1.3,0,0],top:'#2a34a0',bot:'#141957',disc:[0,0,0,0],dc:'#ffffff',w:.074,fog:.012,sh:[0,0]},
 {p:[0,1.9,11],q:[.3,1.7,-5],l:[0,2.3,-10],m:[0,2,-26],top:'#a6ecc6',bot:'#06444a',disc:[.02,.2,.13,.9],dc:'#fff6cf',w:.042,fog:.03,sh:[.16,.14]},
 {p:[4.2,5.6,14],q:[3.6,3.1,-9],l:[2.2,1.4,-14],m:[3.4,1.7,-36],top:'#2f6fc4',bot:'#ffb184',disc:[.3,.3,.17,1],dc:'#fff0d2',w:.07,fog:.0145,sh:[.2,.16]},
-{p:[8.4,1.2,15],q:[7.2,2.4,8],l:[0,5.2,-12],m:[0,5.4,-22],top:'#ff9f86',bot:'#ffe6cf',disc:[.62,.1,.16,.8],dc:'#fff8e6',w:.06,fog:.0125,sh:[.3,.16]},
+{p:[8.4,1.2,15],q:[7.2,2.4,8],l:[0,5.2,-12],m:[0,5.4,-22],top:'#ff9f86',bot:'#ffe6cf',disc:[.62,.1,.16,.8],dc:'#fff8e6',w:.06,fog:.0125,sh:[.44,.16]},
 {p:[0,0,1.5],q:[0,.6,-3],l:[-1.6,0,-10],m:[1,.6,-12],top:'#f4f5ff',bot:'#d3d9ff',disc:[0,0,0,0],dc:'#ffffff',w:.075,fog:.02,sh:[-.34,.2]},
 {p:[0,0,8],q:[1.2,.6,-16],l:[1,1,-30],m:[0,0,-50],top:'#0d0a3c',bot:'#1d1266',disc:[.12,.05,.02,.75],dc:'#b9b4ff',w:.05,fog:.022,sh:[.12,.1]},
 {p:[1.5,7.2,12.5],q:[-3.5,5,8.5],l:[1.2,.4,-2],m:[2,1.2,-3],top:'#3d58ea',bot:'#2030b4',disc:[0,0,0,0],dc:'#ffffff',w:.03,fog:.028,sh:[.34,.42]},
@@ -584,7 +600,8 @@ function at(y){
   const [t,h]=tops[i],pin=Math.max(1,h-vh),L=clamp((y-t)/pin),m=i<tops.length-1?clamp((y-t-pin)/vh):0;
   return{i,L,m};
 }
-let cur=-1;
+let cur=-1,heard=-1;
+const bar=c=>{document.body.style.background=c;const m=$('meta[name=theme-color]');if(m)m.content=c};
 function words(){
   if(root.classList.contains('nogl')||root.classList.contains('listing'))return;
   const {i,m}=at(scrollY),a=secOf[i],b=secOf[Math.min(i+1,secOf.length-1)];
@@ -592,8 +609,8 @@ function words(){
     p.style.opacity=o;p.style.pointerEvents=o<.3?'none':''});
   const n=m>.5?b:a;
   if(n!==cur){cur=n;root.style.setProperty('--ink',secs[n].style.getPropertyValue('--c'));
-    root.style.setProperty('--hb',secs[n].style.getPropertyValue('--b'));
-    rail.forEach((a,j)=>j===n?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));chord(n)}
+    root.style.setProperty('--hb',secs[n].style.getPropertyValue('--b'));bar(secs[n].style.getPropertyValue('--b'));
+    rail.forEach((a,j)=>j===n?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));if(heard!==n)chord(n);heard=n}
 }
 
 // ---------- sound: plucked strings, made in the browser ----------
@@ -668,7 +685,7 @@ function program(v,f){
   gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));
   const u={};return{p,u:n=>u[n]??=gl.getUniformLocation(p,n)};
 }
-let sky,yarn,small=innerWidth<820,N=small?[120,72]:[200,120],SEG=small?130:210,dpr=Math.min(devicePixelRatio||1,small?1.75:2),lost=false;
+let sky,yarn,small=innerWidth<820,N=small?[120,72]:[200,120],SEG=small?130:210,dpr=Math.min(devicePixelRatio||1,2),lost=false;
 function setup(){
   sky=program('void main(){vec2 p=vec2(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.);gl_Position=vec4(p,0.,1.);}','out vec4 o;void main(){vec2 n=gl_FragCoord.xy/uRes*2.-1.;vec3 c=sky(n);c+=(h1(dot(gl_FragCoord.xy,vec2(.129,.782)))-.5)*.012;o=vec4(c,1.);}');
   yarn=program($('#vs').textContent,$('#fs').textContent);gl.bindVertexArray(gl.createVertexArray());
@@ -729,7 +746,7 @@ const near=y=>{const c=at(y);return c.m>.5?{i:c.i+1,L:0}:{i:c.i,L:c.L}},settle=(
 function pick(li){
   if(li.classList.contains('on'))return;
   rows.forEach(x=>x.classList.toggle('on',x===li));li.amp=1;li.t=0;pluck(4+rows.indexOf(li)*3,.6);
-  const st=secs[secOf[li.idx]].style;dlg.style.setProperty('--pb',st.getPropertyValue('--b'));dlg.style.setProperty('--pc',st.getPropertyValue('--c'));
+  const st=secs[secOf[li.idx]].style;dlg.style.setProperty('--pb',st.getPropertyValue('--b'));dlg.style.setProperty('--pc',st.getPropertyValue('--c'));bar(st.getPropertyValue('--b'));
   if(gl&&li.idx!==(list.next||list.b).i)list.next={i:li.idx,L:.12};
 }
 function openList(){
@@ -737,12 +754,12 @@ function openList(){
   const here=near(root.classList.contains('nogl')?scrollY:ys);
   Object.assign(list,{live:!!gl,open:true,leave:null});if(!list.b||settle())Object.assign(list,{a:here,b:here,m:1,next:null});
   root.classList.add('listing');dlg.showModal();rows.forEach(x=>x.classList.remove('on'));
-  const first=rows.find(x=>x.idx===here.i)||rows[0];pick(first);first.querySelector('.name').focus({preventScroll:true});
+  const first=rows.find(x=>x.idx===here.i)||rows[0];pick(first);dlg.focus({preventScroll:true});
 }
 function shut(id){ // id: chapter to land on, or nothing to go back where they were
   if(!list.open)return;list.open=false;
   try{history.replaceState(null,'',id?'#'+id:location.pathname+location.search)}catch(e){}
-  root.classList.remove('listing');dlg.close();
+  root.classList.remove('listing');dlg.close();cur=-1;
   if(id){const i=sceneOf(secs.findIndex(s=>s.id===id)),L=list.b&&list.b.i===i?list.b.L:0;scrollTo({top:tops[i][0]+L*(tops[i][1]-vh),behavior:'instant'});ys=scrollY}
   else if(list.live){const n=near(scrollY);if(n.i!==list.b.i)list.next=n}
   words();
