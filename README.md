@@ -31,3 +31,5 @@ Open `index.html` in a browser.
 ## Contact
 
 [LinkedIn](https://www.linkedin.com/in/abdoulcamara) or kaderyetto55@gmail.com
+
+Built by Abdoul Kader Camara
